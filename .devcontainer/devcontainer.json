@@ -1,7 +1,7 @@
 {
-  "name": "Lean 4 Cloud Environment",
-  "image": "https://microsoft.com",
-  "postCreateCommand": "curl https://githubusercontent.com -sSf | sh -s -- -y --default-toolchain leanprover/lean4:stable",
+  "name": "Lean 4 and Mathlib",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "postCreateCommand": "curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y && export PATH=\"$HOME/.elan/bin:$PATH\" && lake exe cache get && lake build",
   "customizations": {
     "vscode": {
       "extensions": [
