@@ -1,7 +1,7 @@
 {
   "name": "Lean 4 and Mathlib",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
-  "postCreateCommand": "curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y && export PATH=\"$HOME/.elan/bin:$PATH\" && lake exe cache get && lake build",
+  "postCreateCommand": "curl -sSfL \"https://raw.githubusercontent.com/leanprover/elan/a39a93da45933cf1244b1cda1a300b5804366a15/elan-init.sh\" -o /tmp/elan-init.sh && echo \"4e745b036b1b79a11c88efd607032cf10bf81ed51eada7a8428078975cb26727  /tmp/elan-init.sh\" | sha256sum -c - && sh /tmp/elan-init.sh -y && rm -f /tmp/elan-init.sh && export PATH=\"$HOME/.elan/bin:$PATH\" && lake exe cache get && lake build",
   "customizations": {
     "vscode": {
       "extensions": [
